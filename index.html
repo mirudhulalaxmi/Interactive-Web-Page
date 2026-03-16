@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mirror World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Cormorant Garamond',serif;
+overflow-x:hidden;
+background:#0a0a0a;
+color:white;
+}
+
+/* sections */
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:80px 20px;
+}
+
+/* HERO */
+
+.hero{
+background:#0a0a0a;
+}
+
+/* title */
+
+.title{
+font-family:'Cinzel',serif;
+font-size:90px;
+letter-spacing:8px;
+text-shadow:0 0 20px rgba(255,255,255,.4);
+}
+
+/* mirror title */
+
+.mirrorTitle{
+font-family:'Cinzel',serif;
+font-size:90px;
+letter-spacing:8px;
+transform:scaleY(-1);
+opacity:.25;
+margin-top:-10px;
+}
+
+/* text */
+
+p{
+font-size:28px;
+max-width:800px;
+line-height:1.7;
+margin-top:18px;
+}
+
+/* light section */
+
+.light{
+background:white;
+color:black;
+}
+
+/* dark */
+
+.dark{
+background:#0a0a0a;
+}
+
+/* image container */
+
+.imageBox{
+max-width:520px;   /* reduced size */
+margin-top:40px;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+
+.imageBox img{
+width:100%;
+display:block;
+}
+
+/* second image slightly bigger */
+
+.imageLarge{
+max-width:750px;
+}
+
+/* crack text */
+
+.crack{
+font-size:44px;
+color:#ff4d4d;
+opacity:0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="title">MIRROR WORLD</div>
+<div class="mirrorTitle">MIRROR WORLD</div>
+
+<p>Every mirror reflects reality.</p>
+
+</section>
+
+
+<!-- MIRROR ENCOUNTER -->
+
+<section class="light">
+
+<p>You stand before a mirror.</p>
+<p>Your reflection stands before you.</p>
+
+<div class="imageBox">
+<img src="c:\Users\Asus\Downloads\mirror_image1.jpeg">
+</div>
+
+</section>
+
+
+<!-- STORY -->
+
+<section class="dark">
+
+<p>You move.</p>
+<p>The reflection moves.</p>
+<p>Perfectly synchronized.</p>
+
+</section>
+
+
+<!-- MIRROR WORLD -->
+
+<section class="light">
+
+<div class="imageBox imageLarge">
+<img src="c:\Users\Asus\Downloads\mirror_image2.jpeg">
+</div>
+
+<p>But what if the mirror world is not a reflection?</p>
+<p>What if it is another reality watching you?</p>
+
+</section>
+
+
+<!-- TWIST -->
+
+<section class="dark">
+
+<p>One day...</p>
+
+<p class="crack">The mirror cracked.</p>
+
+<p>You didn't move.</p>
+<p>But the reflection did.</p>
+
+</section>
+
+
+
+<script>
+
+gsap.registerPlugin(ScrollTrigger)
+
+/* title animation */
+
+gsap.from(".title",{
+scale:0.6,
+opacity:0,
+duration:1.2
+})
+
+gsap.from(".mirrorTitle",{
+opacity:0,
+duration:1.8
+})
+
+/* text reveal */
+
+gsap.utils.toArray("p").forEach(text=>{
+gsap.from(text,{
+scrollTrigger:{
+trigger:text,
+start:"top 80%"
+},
+y:40,
+opacity:0,
+duration:1
+})
+})
+
+/* images */
+
+gsap.utils.toArray(".imageBox").forEach(img=>{
+gsap.from(img,{
+scrollTrigger:{
+trigger:img,
+start:"top 80%"
+},
+scale:.85,
+opacity:0,
+duration:1.2
+})
+})
+
+/* crack */
+
+gsap.to(".crack",{
+scrollTrigger:{
+trigger:".crack",
+start:"top 80%"
+},
+opacity:1,
+scale:1.2,
+duration:1.5
+})
+
+</script>
+
+</body>
+</html>
